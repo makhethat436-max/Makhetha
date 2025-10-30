@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link rel="stylesheet" type="text/css" href="style.css">
+
+	<title>LEROSA</title>
+</head>
+<body>
+
+  <nav class="navbar">
+        <div class="nav-container">
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html">HOME</a></li>               
+                <li><a href="tseba ka Lesotho.html">ABOUT LESOTHO</a></li>
+                <li><a href="Entertainment.html">ENJOY LESOTHO</a></li>                   
+            </ul>
+        </div>
+
+    </nav>
+             
+<h2><b>THABA-BOSIU CULTURAL VILLAGE</b></h2> 
+
+<p>Here is Thaba-Bosiu Cultural Village, museum located at the foot of Thaba-Bosiu Mountain, a monument and histrical site in Lesotho. This village  offers an immersive cultural experience, allowing visitors to explore and learn about the traditions, customs and history of the Basotho people.</p>
+
+
+<video controls>
+ <source src="LESOTHO.mp4" type="video/mp4">
+
+ </video>
+
+<h2><b>NATIONAL ANTHEM OF LESOTHO</b></h2>
+
+<audio controls>
+ <source src="National Anthem.mp3" type="audio/mp3">
+ </audio>
+
+ <script>// Hamburger menu functionality
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const body = document.body;
+
+        // Toggle mobile menu
+        hamburger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+            body.classList.toggle('no-scroll');
+        });
+
+        // Close menu when clicking on a link
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                body.classList.remove('no-scroll');
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.nav-container') && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                body.classList.remove('no-scroll');
+            }
+        });
+
+        // Close menu on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navMenu.classList.contains('active')) {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+                body.classList.remove('no-scroll');
+            }
+        });
+
+        // Modal functionality
+        const modal = document.getElementById('modal1');
+        const openModalBtn = document.getElementById('openModal1');
+        const closeModalBtn = document.getElementById('closeModal1');
+
+        // Open modal
+        openModalBtn.addEventListener('click', () => {
+            modal.classList.add('active');
+            body.classList.add('no-scroll');
+        });
+
+        // Close modal functions
+        function closeModal() {
+            modal.classList.remove('active');
+            body.classList.remove('no-scroll');
+        }
+
+        // Close modal when X button is clicked
+        closeModalBtn.addEventListener('click', closeModal);
+
+        // Close modal when clicking outside
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+
+        // Close modal when pressing Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // Prevent clicks inside modal content from closing the modal
+        modal.querySelector('.modal-content').addEventListener('click', (e) => {
+            e.stopPropagation();
+        });
+</script>
+
+</body>
+</html>
